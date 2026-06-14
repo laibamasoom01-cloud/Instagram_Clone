@@ -1,0 +1,774 @@
+/* ===========================================================
+   RESET & BASE
+   =========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #000000;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+/* Lavender panel */
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.panel {
+  background-color: #ece7ef;
+  border-radius: 12px;
+  padding: 40px 30px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* ===========================================================
+   PHONE FRAME
+   =========================================================== */
+.phone {
+  transition: transform 0.3s ease;
+}
+
+.phone:hover {
+  transform: translateY(-6px);
+}
+
+.phone-frame {
+  width: 220px;
+  height: 460px;
+  background-color: #ffffff;
+  border: 8px solid #1a1a1a;
+  border-radius: 30px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3), 0 5px 12px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 16px;
+  background-color: #1a1a1a;
+  border-radius: 0 0 12px 12px;
+  z-index: 10;
+}
+
+
+.stats{
+  display:flex;
+  flex:1;
+  justify-content:space-around;
+  text-align:center;
+}
+
+.stats p{
+  font-size:10px;
+  color:gray;
+}
+
+.stats b{
+  font-size: 10px;
+  color: black;
+}
+
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px 2px 12px;
+  font-size: 8px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.screen {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===========================================================
+   TOP BAR (shared - line + icon)
+   =========================================================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.line-bar {
+  flex: 1;
+  height: 6px;
+  background-color: #d9d4de;
+  border-radius: 3px;
+}
+
+.line-bar.small {
+  flex: 0;
+  width: 0;
+}
+
+.line-bar.tiny {
+  flex: 1;
+  height: 5px;
+}
+
+.top-icon, .search-icon {
+  font-size: 11px;
+  color: #1a1a1a;
+}
+
+/* ===========================================================
+   PHONE 1: PROFILE
+   =========================================================== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.avatar-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #f3a6c1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  position: relative;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.plus-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background-color: #4a90e2;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.header-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.line {
+  height: 6px;
+  background-color: #d9d4de;
+  border-radius: 3px;
+}
+
+.line.full { width: 100%; }
+.line.short { width: 60%; }
+
+/* highlight circles */
+.highlights {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 14px 12px;
+}
+
+.circle-icon, .circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.plus-circle {
+  border: 1px solid #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #333;
+  font-weight: 300;
+}
+
+.pink-1 { background-color: #f06ab0; }
+.pink-2 { background-color: #ec4f9e; }
+.pink-3 { background-color: #e63d96; }
+
+/* tabs row */
+.tabs-row {
+  display: flex;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.tab-grid, .tab-tag {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.tab-grid {
+  border-bottom: 2px solid #1a1a1a;
+}
+
+.tab-tag {
+  color: #bbb;
+}
+
+/* 3-column image grid */
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+}
+
+.grid-3col .cell {
+  aspect-ratio: 1 / 1;
+}
+
+.grad-p1 { background: linear-gradient(135deg, #f9c9b0 0%, #f48fc0 100%); }
+.grad-p2 { background: linear-gradient(135deg, #f48fc0 0%, #e873b8 100%); }
+.grad-p3 { background: linear-gradient(135deg, #d98fd8 0%, #b06bd0 100%); }
+.grad-p4 { background: linear-gradient(135deg, #f9c9dd 0%, #f48fc0 100%); }
+.grad-p5 { background: linear-gradient(135deg, #f067a8 0%, #d96bb0 100%); }
+.grad-p6 { background: linear-gradient(135deg, #c9a0e8 0%, #b06bd0 100%); }
+
+
+
+
+
+
+/* ===========================================================
+   RESET & BASE
+   =========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #ece7ef;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ===========================================================
+   PHONE FRAME
+   =========================================================== */
+.phone {
+  transition: transform 0.3s ease;
+}
+
+.phone:hover {
+  transform: translateY(-6px);
+}
+
+.phone-frame {
+  width: 230px;
+  height: 440px;
+  background-color: #ffffff;
+  border: 7px solid #1a1a1a;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.25),
+              0 5px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95px;
+  height: 18px;
+  background-color: #1a1a1a;
+  border-radius: 0 0 14px 14px;
+  z-index: 10;
+}
+
+/* ===========================================================
+   STATUS BAR
+   =========================================================== */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px 2px;
+  font-size: 8px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===========================================================
+   TOP BAR
+   =========================================================== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.cam-icon {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.right-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-wrap {
+  position: relative;
+}
+
+.top-icon {
+  font-size: 13px;
+  color: #1a1a1a;
+}
+
+.dot.red {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  background-color: #e63d3d;
+  border-radius: 50%;
+}
+
+/* ===========================================================
+   STORIES
+   =========================================================== */
+.stories-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px 8px;
+}
+
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.story-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  position: relative;
+  border: 2px solid #f7c9dd;
+}
+
+.badge-blue-arrow {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  font-size: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-line {
+  width: 100%;
+  height: 5px;
+}
+
+/* ===========================================================
+   GRADIENTS
+   =========================================================== */
+.grad-orange {
+  background: linear-gradient(135deg, #f6c89a, #f3a06e);
+}
+
+.grad-pink-1 {
+  background: linear-gradient(135deg, #f9c9dd, #f48fc0);
+}
+
+.grad-pink-2 {
+  background: linear-gradient(135deg, #f48fc0, #ec7fc0);
+}
+
+.grad-pink-3 {
+  background: linear-gradient(135deg, #f7b3cf, #e873b8);
+}
+
+.grad-pink-4 {
+  background: linear-gradient(135deg, #f48fc0, #f06ab0);
+}
+
+.grad-pink-purple {
+  background: linear-gradient(
+    160deg,
+    #f48fc0 0%,
+    #ec6cb8 45%,
+    #c473d0 100%
+  );
+}
+
+/* ===========================================================
+   COMMON LINE BAR
+   =========================================================== */
+.line-bar {
+  display: block;
+  height: 5px;
+  background-color: #d9d4de;
+  border-radius: 3px;
+}
+
+/* ===========================================================
+   POST HEADER
+   =========================================================== */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.post-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.header-line {
+  flex: 1;
+  height: 7px;
+}
+
+.dots-menu {
+  font-size: 12px;
+  color: #999;
+}
+
+/* ===========================================================
+   POST IMAGE
+   =========================================================== */
+.post-image {
+  width: 100%;
+  height: 130px;
+}
+
+/* ===========================================================
+   LIKES
+   =========================================================== */
+.likes-row {
+  padding: 4px 10px;
+}
+
+.likes-line {
+  width: 50%;
+  height: 6px;
+  background-color: #555;
+}
+
+/* ===========================================================
+   MINI POST
+   =========================================================== */
+.mini-post-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.small-avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mini-line {
+  flex: 1;
+  height: 5px;
+}
+
+.circle-icon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+/* ===========================================================
+   CAPTION
+   =========================================================== */
+.caption-row {
+  padding: 0 10px 6px;
+}
+
+.caption-line {
+  width: 35%;
+  height: 5px;
+  background-color: #c9c4ce;
+}
+
+
+.comments-row{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding:4px 10px;
+}
+
+.comment-avatar{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#f48fc0,#ec7fc0);
+    flex-shrink:0;
+}
+
+.avatar-2{
+    background:linear-gradient(135deg,#f6c89a,#f48fc0);
+}
+
+.comment-content{
+    flex:1;
+}
+
+.comment-username{
+    display:block;
+    width:45px;
+    height:4px;
+    background:#999;
+    border-radius:3px;
+    margin-bottom:4px;
+}
+
+.comment-username.short{
+    width:30px;
+}
+
+.comment-text{
+    display:block;
+    width:70%;
+    height:4px;
+    background:#d9d4de;
+    border-radius:3px;
+}
+
+
+
+
+/* ===========================================================
+   BOTTOM NAV
+   =========================================================== */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px;
+  border-top: 1px solid #eee;
+  background-color: #fff;
+}
+
+.nav-icon {
+  font-size: 16px;
+  color: #1a1a1a;
+}
+
+.nav-icon.square {
+  border: 1.5px solid #1a1a1a;
+  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.home-indicator {
+  width: 70px;
+  height: 3px;
+  background-color: #1a1a1a;
+  border-radius: 2px;
+  margin: 4px auto 6px;
+  opacity: 0.25;
+}
+
+
+
+
+
+
+
+
+
+/* ===========================================================
+   PHONE 3: MASONRY GRID
+   =========================================================== */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 65px; /* 👈 slightly bigger */
+  gap: 2px;
+  padding: 2px;
+  flex: 1;
+}
+
+.masonry-grid .cell {
+  position: relative;
+}
+
+/* LEFT STACK */
+.c1 {
+  grid-column: 1;
+  grid-row: 1 / 2;
+}
+
+.c11{
+  grid-column: 1;
+  grid-row: 2 / 3;
+}
+/* BIG RIGHT BLOCK */
+.c2 {
+  grid-column: 2 / 4;
+  grid-row: 1 / 3;
+}
+
+/* ROW 3 */
+.c3, .c4, .c5 {
+  grid-row: 3;
+}
+
+/* ROW 4 */
+.c6, .c7, .c8 {
+  grid-row: 4;
+}
+
+/* ROW 5 */
+.c9 {
+  grid-column: 1 / 3;
+  grid-row: 5;
+}
+
+.c10 {
+  grid-column: 3 / 4;
+  grid-row: 5;
+}
+
+/* gradients matching reference colors */
+.grad-g1 { background: linear-gradient(135deg, #f6d59a 0%, #f6a3c4 100%); }
+.grad-g2 { background: linear-gradient(135deg, #f9c9dd 0%, #f48fc0 50%, #ec7fc0 100%); }
+.grad-g3 { background: linear-gradient(135deg, #f7b3cf 0%, #f48fc0 100%); }
+.grad-g4 { background: linear-gradient(135deg, #f48fc0 0%, #e873b8 100%); }
+.grad-g5 { background: linear-gradient(135deg, #f9c9dd 0%, #f0aed0 100%); }
+.grad-g6 { background: linear-gradient(135deg, #f48fc0 0%, #d96bb0 100%); }
+.grad-g7 { background: linear-gradient(135deg, #f067a8 0%, #e84f9c 100%); }
+.grad-g8 { background: linear-gradient(135deg, #f4a0c8 0%, #f6c9dd 100%); }
+.grad-g9 { background: linear-gradient(135deg, #f6d59a 0%, #f6a3c4 100%); }
+.grad-g10 { background: linear-gradient(135deg, #c9a0e8 0%, #b88ce0 100%); }
+
+/* ===========================================================
+   BOTTOM NAV (shared)
+   =========================================================== */
+.bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 10px;
+  border-top: 1px solid #eee;
+  background-color: #ffffff;
+}
+
+.nav-icon {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.home-indicator {
+  width: 70px;
+  height: 3px;
+  background-color: #1a1a1a;
+  border-radius: 2px;
+  margin: 4px auto 6px auto;
+  opacity: 0.25;
+}
+
+/* ===========================================================
+   RESPONSIVE
+   =========================================================== */
+@media (max-width: 760px) {
+  .panel {
+    gap: 24px;
+    padding: 30px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .panel {
+    flex-direction: column;
+    gap: 28px;
+  }
+}
